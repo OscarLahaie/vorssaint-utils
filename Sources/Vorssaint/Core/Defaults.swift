@@ -1304,7 +1304,7 @@ enum Defaults {
         DefaultsKey.idleLockMinutes: 5,
         DefaultsKey.sleepWithoutWiFi: false,
         DefaultsKey.wifiLossMinutes: 5,
-        DefaultsKey.keepAwakeAllowDisplaySleep: false,
+        DefaultsKey.keepAwakeAllowDisplaySleep: true,
         DefaultsKey.keepAwakeExternalDisplay: false,
         DefaultsKey.keepAwakeConnectedToPower: false,
         DefaultsKey.keepAwakePowerDisconnectDelay: 0,

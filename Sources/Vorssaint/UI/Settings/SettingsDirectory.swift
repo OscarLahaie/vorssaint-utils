@@ -369,6 +369,8 @@ enum SettingsDirectory {
                                                       KeepAwakeLockStrings.localized(language).lid,
                                                       KeepAwakeLockStrings.localized(language).idle,
                                                       KeepAwakeLockStrings.localized(language).delay,
+                                                      KeepAwakeLockStrings.localized(language).system,
+                                                      KeepAwakeLockStrings.localized(language).custom,
                                                       KeepAwakeWiFiStrings.localized(language).title,
                                                       KeepAwakeWiFiStrings.localized(language).delay,
                                                       s.keepAwakeOptions, s.keepAwakeAutoStart,

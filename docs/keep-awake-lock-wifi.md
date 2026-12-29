@@ -1,9 +1,10 @@
 # Locking and Wi-Fi loss during Keep Awake
 
-In the Keep Awake menu, expand Options. The same switches appear in the energy settings. All three are off by default and apply only during a Keep Awake session.
+In the Keep Awake menu, expand Options. The same switches appear in the energy settings. Lid locking, custom idle locking and Wi-Fi sleep are opt-in and apply only during a Keep Awake session.
 
 * **Lock when the lid closes** requests the system lock on each closure. Enable closed-lid mode separately if the Mac should continue working with the lid shut. This uses the same private macOS lock function as Quick Toggles.
-* **Lock after inactivity** checks the time since keyboard, mouse or other input at the next possible lock deadline. It does not release the system wake assertion. Starting a session, waking or unlocking starts a fresh idle period. Display sleep remains an independent setting.
+* **Lock after inactivity** defaults to **Follow macOS**. No custom timer runs. Display sleep is allowed by default, so players that keep the display on can prevent a display timeout. macOS controls the screen saver and password requirement. Switching back to this mode enables display sleep. You can override that separately.
+* **Custom delay** can lock even during playback. It checks the time since keyboard, mouse or other input at the next possible lock deadline. It does not release the system wake assertion. Starting a session, waking or unlocking starts a fresh idle period. Display sleep remains an independent setting.
 * **Sleep after Wi-Fi loss** starts a countdown when the Wi-Fi network path becomes unavailable. Starting offline does not count. A reconnection cancels the countdown. Ethernet does not cancel it. This monitors the Wi-Fi path, not the availability of a particular Internet service. At expiry, Keep Awake ends, restores ordinary sleep policy and requests system sleep even with the lid open. This suspends local work, even if you are using the Mac. Reconnecting while sleep policy is being restored cancels the Wi-Fi sleep request, but the session has already ended. A prompt for administrator authorization also cancels this request. Normal lid sleep still applies.
 
 Both timers default to 5 minutes and accept 1–240 minutes. Turn off pause on lock to enable either lock option. Turn off mouse movement to enable idle locking.
