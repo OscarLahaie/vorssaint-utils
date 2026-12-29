@@ -189,6 +189,37 @@ enum KeepAwakeLidSleepTests {
     private typealias C = KeepAwakeLidSleepContract
 
     static func run(expect: (Bool, String) -> Void) {
+        var wifi = WiFiLossGrace()
+        expect(wifi.update(connected: false, now: 0, minutes: 5) == nil, "offline start remains awake")
+        _ = wifi.update(connected: true, now: 10, minutes: 5)
+        expect(wifi.update(connected: false, now: 15, minutes: 5) == 300, "loss starts five minutes")
+        expect(wifi.update(connected: false, now: 25, minutes: 5) == 290, "duplicate loss keeps deadline")
+        expect(wifi.update(connected: false, now: 25, minutes: 1) == 50, "edited grace honors elapsed time")
+        expect(wifi.update(connected: true, now: 30, minutes: 1) == nil, "reconnection cancels sleep")
+        _ = wifi.update(connected: false, now: 40, minutes: 1)
+        expect(wifi.update(connected: false, now: 100, minutes: 1) == 0, "fresh loss expires independently")
+        for clamshell in [false, true] {
+            let session = C.reset()
+            session.isActive = true
+            session.clamshellActive = clamshell
+            C.BrightnessService.lid = false
+            C.UserDefaults.standard.set(true, forKey: C.DefaultsKey.sleepWithoutWiFi)
+            session.wifiExpired()
+            if clamshell { expect(C.calls == 0, "wait for restoration before requesting sleep") }
+            C.drain()
+            expect(!session.isActive && C.calls == 1, "Wi-Fi expiry sleeps with lid open")
+        }
+        let lidSession = C.reset()
+        lidSession.isActive = true
+        C.BrightnessService.lid = false
+        lidSession.lockLid = true
+        lidSession.syncLidDimmingObserver()
+        C.BrightnessService.lid = true
+        lidSession.lidStateMayHaveChangedForDimming()
+        lidSession.lidStateMayHaveChangedForDimming()
+        expect(C.Service.QuickTogglesService.calls == 1 && lidSession.isActive && C.calls == 0,
+               "one lock per close without sleeping or stopping the session")
+
         func allowed(_ policy: Bool?, _ assertions: [[String: Any]]?,
                      external: Bool? = false, power: Bool? = true) -> Bool {
             KeepAwakeAutomationSupport.lidSleepIsAllowed(systemAllowsSleep: policy,

@@ -30,6 +30,8 @@ struct EnergySettings: View {
     @AppStorage(DefaultsKey.batteryLimit) private var batteryLimit = 10
     @AppStorage(DefaultsKey.keepAwakeAutoStart) private var keepAwakeAutoStart = false
     @AppStorage(DefaultsKey.keepAwakeRightClickToggle) private var keepAwakeRightClickToggle = false
+    @AppStorage(DefaultsKey.lockOnLidClose) private var lockLid = false
+    @AppStorage(DefaultsKey.lockWhenIdle) private var lockIdle = false
     @AppStorage(DefaultsKey.keepAwakeAllowDisplaySleep) private var keepAwakeAllowDisplaySleep = false
     @AppStorage(DefaultsKey.keepAwakePauseWhenLocked) private var keepAwakePauseWhenLocked = false
     @AppStorage(DefaultsKey.keepAwakeAutomationRequireAll) private var keepAwakeAutomationRequireAll = false
@@ -156,6 +158,7 @@ struct EnergySettings: View {
             SettingsRow(symbol: "lock.fill", title: automationStrings.pauseWhenLockedToggle,
                         caption: automationStrings.pauseWhenLockedCaption) {
                 Toggle(automationStrings.pauseWhenLockedToggle, isOn: $keepAwakePauseWhenLocked)
+                    .disabled(lockLid || lockIdle)
                     .labelsHidden()
             }
         }
@@ -235,9 +238,10 @@ struct EnergySettings: View {
                         caption: displaySleepStrings.allowDisplaySleepCaption) {
                 Toggle(displaySleepStrings.allowDisplaySleep, isOn: $keepAwakeAllowDisplaySleep).labelsHidden()
             }
+            KeepAwakeGuardOptions(language: l10n.language, compact: false)
             SettingsRow(symbol: "cursorarrow.motionlines", title: l10n.s.keepAwakeMouseJiggle,
                         caption: l10n.s.keepAwakeMouseJiggleCaption) {
-                Toggle(l10n.s.keepAwakeMouseJiggle, isOn: $keepAwakeMouseJiggle).labelsHidden()
+                Toggle(l10n.s.keepAwakeMouseJiggle, isOn: $keepAwakeMouseJiggle).labelsHidden().disabled(lockIdle)
             }
             if keepAwakeMouseJiggle {
                 VStack(alignment: .leading, spacing: 8) {

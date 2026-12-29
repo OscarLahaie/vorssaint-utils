@@ -10,6 +10,7 @@ extension KeepAwakeLidSleepContract {
         enum keepAwake { static var isAvailable = true }
     }
     enum DefaultsKey {
+        static let sleepWithoutWiFi = "wifi"
         static let clamshellPreferred = "preferred"
         static let sleepDisabledFlag = "disabled"
         static let keepAwakePauseWhenLocked = "pause"

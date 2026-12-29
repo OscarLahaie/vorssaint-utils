@@ -2717,6 +2717,8 @@ struct KeepAwakeCard: View {
     @ObservedObject private var permissions = Permissions.shared
     @AppStorage(DefaultsKey.defaultDuration) private var defaultDuration: Int = 0
     @AppStorage(DefaultsKey.keepAwakeAutoStart) private var keepAwakeAutoStart = false
+    @AppStorage(DefaultsKey.lockOnLidClose) private var lockLid = false
+    @AppStorage(DefaultsKey.lockWhenIdle) private var lockIdle = false
     @AppStorage(DefaultsKey.keepAwakeAllowDisplaySleep) private var keepAwakeAllowDisplaySleep = false
     @AppStorage(DefaultsKey.keepAwakeExternalDisplay) private var keepAwakeExternalDisplay = false
     @AppStorage(DefaultsKey.keepAwakeConnectedToPower) private var keepAwakeConnectedToPower = false
@@ -2866,6 +2868,7 @@ struct KeepAwakeCard: View {
                         title: displaySleepStrings.allowDisplaySleep,
                         isOn: $keepAwakeAllowDisplaySleep
                     )
+                    KeepAwakeGuardOptions(language: l10n.language, compact: true)
                     compactOptionToggle(
                         icon: "play.circle",
                         title: l10n.s.keepAwakeAutoStart,
@@ -2878,6 +2881,7 @@ struct KeepAwakeCard: View {
                         isOn: $keepAwakeMouseJiggle,
                         errorText: mouseJiggleNeedsAccessibility ? mouseJiggleCaption : nil
                     )
+                    .disabled(lockIdle)
                     if keepAwakeMouseJiggle {
                         mouseJiggleIntervalRow
                         if mouseJiggleNeedsAccessibility {
@@ -2926,6 +2930,7 @@ struct KeepAwakeCard: View {
                         title: automationStrings.pauseWhenLockedToggle,
                         isOn: $keepAwakePauseWhenLocked
                     )
+                    .disabled(lockLid || lockIdle)
                 }
                 .padding(.leading, 22)
             }

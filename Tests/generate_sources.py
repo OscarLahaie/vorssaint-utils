@@ -3215,6 +3215,7 @@ def main():
 
     keep_awake = "Sources/Vorssaint/Services/KeepAwakeManager.swift"
     keep_awake_methods = [
+        "    private func wifiExpired(",
         "    func refreshPasswordlessStatus(",
         "    func toggle(",
         "    func syncWithFeatures(",
@@ -3317,6 +3318,8 @@ def main():
           + declaration(keep_awake, "    @Published var dimScreenOnLidClose: Bool {").replace("@Published ", "", 1)
           + "init() { clamshellPreferred = true; dimScreenOnLidClose = false }\n"
           + "func syncScreenLockMonitoring() {}\nfunc syncAutomationMonitoring() {}\n"
+          + "var wifiSleepPending = false\nvar lockLid = false\nfunc syncGuards() {}\n"
+          + "enum QuickTogglesService { static var calls = 0; static func lockSession() -> Bool { calls += 1; return true } }\n"
           + "func syncMouseJiggleTimer() {}\n"
           + "func stopMouseJiggleTimer() {}\nfunc stopAutomationMonitoring() {}\n"
           + "static func lidSleepIsAllowed() -> Bool { KeepAwakeAutomationSupport.lidSleepIsAllowed("
