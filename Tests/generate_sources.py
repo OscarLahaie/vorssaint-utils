@@ -3215,6 +3215,11 @@ def main():
 
     keep_awake = "Sources/Vorssaint/Services/KeepAwakeManager.swift"
     keep_awake_methods = [
+        "    private func syncLocks(",
+        "    private func checkIdle(",
+        "    private func requestLock(",
+        "    private func syncWiFi(",
+        "    private func cancelWiFiSleep(",
         "    private func wifiExpired(",
         "    func refreshPasswordlessStatus(",
         "    func toggle(",
@@ -3318,8 +3323,11 @@ def main():
           + declaration(keep_awake, "    @Published var dimScreenOnLidClose: Bool {").replace("@Published ", "", 1)
           + "init() { clamshellPreferred = true; dimScreenOnLidClose = false }\n"
           + "func syncScreenLockMonitoring() {}\nfunc syncAutomationMonitoring() {}\n"
-          + "var wifiSleepPending = false\nvar lockLid = false\nfunc syncGuards() {}\n"
-          + "enum QuickTogglesService { static var calls = 0; static func lockSession() -> Bool { calls += 1; return true } }\n"
+          + "var lockFailed = false\nvar lockLid = false\n"
+          + "var idleTimer: Timer?\nvar idleMinutes: Int?\nvar wakeObserver: NSObjectProtocol?\n"
+          + "var idleDeadline: KeepAwakeIdleDeadline?\n"
+          + "enum QuickTogglesService { static var calls = 0; static var ok = true; static func lockSession() -> Bool { calls += 1; return ok } }\n"
+          + "var wifiSleepPending = false\nlet wifiWatch = TestWiFiWatch()\n"
           + "func syncMouseJiggleTimer() {}\n"
           + "func stopMouseJiggleTimer() {}\nfunc stopAutomationMonitoring() {}\n"
           + "static func lidSleepIsAllowed() -> Bool { KeepAwakeAutomationSupport.lidSleepIsAllowed("

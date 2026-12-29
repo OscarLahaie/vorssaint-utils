@@ -282,10 +282,15 @@ final class QuickTogglesService: ObservableObject {
     /// path stands in (with a password required, it locks too).
     func lockScreen() {
         guard available else { return }
-        if !Self.lockSession() { startScreenSaver() }
+        if let lock = Self.lockScreenFunction {
+            _ = lock()
+        } else {
+            startScreenSaver()
+        }
     }
 
-    /// Keep Awake can run independently of the Quick Toggles feature.
+    static var canLockSession: Bool { lockScreenFunction != nil }
+
     static func lockSession() -> Bool {
         lockScreenFunction?() == 0
     }

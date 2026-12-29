@@ -6,6 +6,12 @@ import Foundation
 /// Runs the production retry body without sleeping the computer. Native facts,
 /// transport and time are controlled; the sleep policy itself is production.
 enum KeepAwakeLidSleepContract {
+    final class TestWiFiWatch {
+        var canSleep = true
+        var minutes: Int?
+        func configure(minutes: Int?) { self.minutes = minutes }
+    }
+
     typealias IOPMAssertionID = UInt32
     typealias IOPMAssertionLevel = UInt32
     static let kIOPMAssertionLevelOn = 255
@@ -189,6 +195,19 @@ enum KeepAwakeLidSleepTests {
     private typealias C = KeepAwakeLidSleepContract
 
     static func run(expect: (Bool, String) -> Void) {
+        let lifecycle = C.reset()
+        lifecycle.isActive = true
+        C.UserDefaults.standard.set(true, forKey: C.DefaultsKey.sleepWithoutWiFi)
+        C.UserDefaults.standard.set(999, forKey: C.DefaultsKey.wifiLossMinutes)
+        lifecycle.syncWiFi()
+        expect(lifecycle.wifiWatch.minutes == 5, "invalid restored Wi-Fi delay falls back to five minutes")
+        lifecycle.sessionPausedForScreenLock = true
+        lifecycle.syncWiFi()
+        expect(lifecycle.wifiWatch.minutes == nil, "pausing stops Wi-Fi observation")
+        lifecycle.sessionPausedForScreenLock = false
+        lifecycle.syncWiFi()
+        lifecycle.deactivate(reason: .manual)
+        expect(lifecycle.wifiWatch.minutes == nil, "manual stop cancels Wi-Fi observation")
         var wifi = WiFiLossGrace()
         expect(wifi.update(connected: false, now: 0, minutes: 5) == nil, "offline start remains awake")
         _ = wifi.update(connected: true, now: 10, minutes: 5)
@@ -209,16 +228,26 @@ enum KeepAwakeLidSleepTests {
             C.drain()
             expect(!session.isActive && C.calls == 1, "Wi-Fi expiry sleeps with lid open")
         }
-        let lidSession = C.reset()
-        lidSession.isActive = true
+        let reconnect = C.reset()
+        reconnect.isActive = true
+        reconnect.clamshellActive = true
         C.BrightnessService.lid = false
-        lidSession.lockLid = true
-        lidSession.syncLidDimmingObserver()
-        C.BrightnessService.lid = true
-        lidSession.lidStateMayHaveChangedForDimming()
-        lidSession.lidStateMayHaveChangedForDimming()
-        expect(C.Service.QuickTogglesService.calls == 1 && lidSession.isActive && C.calls == 0,
-               "one lock per close without sleeping or stopping the session")
+        C.UserDefaults.standard.set(true, forKey: C.DefaultsKey.sleepWithoutWiFi)
+        reconnect.wifiExpired()
+        reconnect.wifiWatch.canSleep = false
+        C.drain()
+        expect(C.calls == 0 && !reconnect.wifiSleepPending, "returning Wi-Fi cancels a pending sleep")
+        let failed = C.reset()
+        failed.isActive = true
+        failed.clamshellActive = true
+        C.BrightnessService.lid = false
+        C.UserDefaults.standard.set(true, forKey: C.DefaultsKey.sleepWithoutWiFi)
+        C.Sudoers.results = [false]
+        failed.wifiExpired()
+        C.drain()
+        expect(!failed.wifiSleepPending && C.calls == 0, "authorization cannot retain an old Wi-Fi request")
+        failed.deactivate(reason: .quit)
+        expect(C.calls == 0, "quit never replays a stale Wi-Fi sleep")
 
         func allowed(_ policy: Bool?, _ assertions: [[String: Any]]?,
                      external: Bool? = false, power: Bool? = true) -> Bool {

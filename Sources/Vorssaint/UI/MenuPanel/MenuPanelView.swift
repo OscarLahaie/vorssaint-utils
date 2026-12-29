@@ -2719,6 +2719,9 @@ struct KeepAwakeCard: View {
     @AppStorage(DefaultsKey.keepAwakeAutoStart) private var keepAwakeAutoStart = false
     @AppStorage(DefaultsKey.lockOnLidClose) private var lockLid = false
     @AppStorage(DefaultsKey.lockWhenIdle) private var lockIdle = false
+    @AppStorage(DefaultsKey.idleLockMinutes) private var lockMinutes = 5
+    @AppStorage(DefaultsKey.wifiLossMinutes) private var wifiMinutes = 5
+    @AppStorage(DefaultsKey.sleepWithoutWiFi) private var sleepWithoutWiFi = false
     @AppStorage(DefaultsKey.keepAwakeAllowDisplaySleep) private var keepAwakeAllowDisplaySleep = false
     @AppStorage(DefaultsKey.keepAwakeExternalDisplay) private var keepAwakeExternalDisplay = false
     @AppStorage(DefaultsKey.keepAwakeConnectedToPower) private var keepAwakeConnectedToPower = false
@@ -2868,7 +2871,23 @@ struct KeepAwakeCard: View {
                         title: displaySleepStrings.allowDisplaySleep,
                         isOn: $keepAwakeAllowDisplaySleep
                     )
-                    KeepAwakeGuardOptions(language: l10n.language, compact: true)
+                    let locks = KeepAwakeLockStrings.localized(l10n.language)
+                    compactOptionToggle(icon: "laptopcomputer", title: locks.lid, isOn: $lockLid)
+                        .disabled(!lockLid && (keepAwakePauseWhenLocked || !QuickTogglesService.canLockSession))
+                    compactOptionToggle(icon: "lock", title: locks.idle, isOn: $lockIdle)
+                        .disabled(!lockIdle && (keepAwakePauseWhenLocked || keepAwakeMouseJiggle || !QuickTogglesService.canLockSession))
+                    if lockIdle {
+                        KeepAwakeDelayPicker(title: locks.delay, minutes: $lockMinutes).font(.caption).padding(.leading, 22)
+                    }
+                    if awake.lockFailed || !QuickTogglesService.canLockSession {
+                        Text(locks.failure).font(.caption).foregroundStyle(.red)
+                    }
+                    compactOptionToggle(icon: "wifi.slash",
+                                        title: KeepAwakeWiFiStrings.localized(l10n.language).title,
+                                        isOn: $sleepWithoutWiFi)
+                    if sleepWithoutWiFi {
+                        KeepAwakeDelayPicker(title: KeepAwakeWiFiStrings.localized(l10n.language).delay, minutes: $wifiMinutes).font(.caption).padding(.leading, 22)
+                    }
                     compactOptionToggle(
                         icon: "play.circle",
                         title: l10n.s.keepAwakeAutoStart,
@@ -2881,7 +2900,7 @@ struct KeepAwakeCard: View {
                         isOn: $keepAwakeMouseJiggle,
                         errorText: mouseJiggleNeedsAccessibility ? mouseJiggleCaption : nil
                     )
-                    .disabled(lockIdle)
+                    .disabled(!keepAwakeMouseJiggle && lockIdle)
                     if keepAwakeMouseJiggle {
                         mouseJiggleIntervalRow
                         if mouseJiggleNeedsAccessibility {
@@ -2930,7 +2949,7 @@ struct KeepAwakeCard: View {
                         title: automationStrings.pauseWhenLockedToggle,
                         isOn: $keepAwakePauseWhenLocked
                     )
-                    .disabled(lockLid || lockIdle)
+                    .disabled(!keepAwakePauseWhenLocked && (lockLid || lockIdle))
                 }
                 .padding(.leading, 22)
             }

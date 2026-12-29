@@ -618,3 +618,134 @@ extension KeepAwakeAutomationStrings {
         automationCaptionAll: "Запускається лише коли всі обрані умови активні."
     )
 }
+
+struct KeepAwakeWiFiStrings {
+    let title: String
+    let delay: String
+    let ended: String
+
+    static func localized(_ language: AppLanguage) -> Self {
+        switch language {
+        case .enUS:
+            return Self(title: "Sleep after Wi-Fi loss", delay: "Time without Wi-Fi",
+                        ended: "Keep Awake ended because Wi-Fi did not reconnect.")
+        case .fr:
+            return Self(title: "Mettre en veille après perte du Wi-Fi", delay: "Délai sans Wi-Fi",
+                        ended: "La session a pris fin car le Wi-Fi ne s’est pas reconnecté.")
+        case .de:
+            return Self(title: "Ruhezustand bei WLAN-Verlust", delay: "Zeit ohne WLAN",
+                        ended: "Die Sitzung endete, weil das WLAN getrennt blieb.")
+        case .nl:
+            return Self(title: "Sluimer bij wegvallen van wifi", delay: "Tijd zonder wifi",
+                        ended: "De sessie is beëindigd omdat wifi niet terugkwam.")
+        case .ptBR:
+            return Self(title: "Repousar após perder o Wi-Fi", delay: "Tempo sem Wi-Fi",
+                        ended: "A sessão terminou porque o Wi-Fi não voltou.")
+        case .es:
+            return Self(title: "Reposo al perder la conexión wifi", delay: "Tiempo sin wifi",
+                        ended: "La sesión terminó porque no se recuperó la conexión wifi.")
+        case .ca:
+            return Self(title: "Repòs en perdre la connexió wifi", delay: "Temps sense wifi",
+                        ended: "La sessió ha acabat perquè no s’ha recuperat la connexió wifi.")
+        case .it:
+            return Self(title: "Stop dopo la perdita del Wi-Fi", delay: "Tempo senza Wi-Fi",
+                        ended: "La sessione è terminata perché il Wi-Fi non si è riconnesso.")
+        case .tr:
+            return Self(title: "Wi-Fi kesilince uyut", delay: "Wi-Fi olmadan geçen süre",
+                        ended: "Wi-Fi yeniden bağlanmadığı için oturum sona erdi.")
+        case .ru:
+            return Self(title: "Сон при потере Wi-Fi", delay: "Время без Wi-Fi",
+                        ended: "Сеанс завершён, так как Wi-Fi не восстановлен.")
+        case .uk:
+            return Self(title: "Сон після втрати Wi-Fi", delay: "Час без Wi-Fi",
+                        ended: "Сеанс завершено, бо Wi-Fi не відновлено.")
+        case .sk:
+            return Self(title: "Uspať po strate Wi-Fi", delay: "Čas bez Wi-Fi",
+                        ended: "Relácia sa skončila, pretože Wi-Fi sa neobnovilo.")
+        case .cs:
+            return Self(title: "Uspat po ztrátě Wi-Fi", delay: "Čas bez Wi-Fi",
+                        ended: "Relace skončila, protože Wi-Fi se neobnovila.")
+        case .ja:
+            return Self(title: "Wi-Fi 切断後にスリープ", delay: "Wi-Fi 切断時間",
+                        ended: "Wi-Fi に再接続できなかったためセッションを終了しました。")
+        case .ko:
+            return Self(title: "Wi-Fi 연결이 끊기면 잠자기", delay: "Wi-Fi 연결 대기 시간",
+                        ended: "Wi-Fi에 다시 연결되지 않아 세션이 종료되었습니다.")
+        case .zhHans:
+            return Self(title: "Wi-Fi 断开后睡眠", delay: "断开等待时间",
+                        ended: "Wi-Fi 未重新连接，保持唤醒已结束。")
+        case .zhTW:
+            return Self(title: "Wi-Fi 中斷後進入睡眠", delay: "中斷等待時間",
+                        ended: "Wi-Fi 未重新連線，保持喚醒已結束。")
+        case .zhHK:
+            return Self(title: "Wi-Fi 中斷後進入睡眠", delay: "中斷等候時間",
+                        ended: "Wi-Fi 未重新連線，保持喚醒已結束。")
+        }
+    }
+}
+
+struct KeepAwakeLockStrings {
+    let lid: String
+    let idle: String
+    let delay: String
+    let failure: String
+
+    static func localized(_ language: AppLanguage) -> Self {
+        switch language {
+        case .enUS:
+            return Self(lid: "Lock when the lid closes", idle: "Lock after inactivity", delay: "Lock delay",
+                        failure: "Automatic lock unavailable. Lock your Mac manually.")
+        case .fr:
+            return Self(lid: "Verrouiller à la fermeture du capot", idle: "Verrouiller après inactivité", delay: "Délai de verrouillage",
+                        failure: "Verrouillage automatique indisponible. Verrouille ton Mac manuellement.")
+        case .de:
+            return Self(lid: "Beim Zuklappen sperren", idle: "Bei Inaktivität sperren", delay: "Sperrverzögerung",
+                        failure: "Automatische Sperre nicht verfügbar. Mac manuell sperren.")
+        case .nl:
+            return Self(lid: "Vergrendel bij dichtklappen", idle: "Vergrendel na inactiviteit", delay: "Wachttijd",
+                        failure: "Automatisch vergrendelen niet beschikbaar. Vergrendel je Mac handmatig.")
+        case .ptBR:
+            return Self(lid: "Bloquear ao fechar a tampa", idle: "Bloquear após inatividade", delay: "Tempo até o bloqueio",
+                        failure: "Bloqueio automático indisponível. Bloqueie o Mac manualmente.")
+        case .es:
+            return Self(lid: "Bloquear al cerrar la tapa", idle: "Bloquear por inactividad", delay: "Tiempo de bloqueo",
+                        failure: "Bloqueo automático no disponible. Bloquea el Mac manualmente.")
+        case .ca:
+            return Self(lid: "Bloqueja en tancar la tapa", idle: "Bloqueja per inactivitat", delay: "Temps de bloqueig",
+                        failure: "El bloqueig automàtic no està disponible. Bloqueja el Mac manualment.")
+        case .it:
+            return Self(lid: "Blocca alla chiusura del coperchio", idle: "Blocca dopo inattività", delay: "Ritardo blocco",
+                        failure: "Blocco automatico non disponibile. Blocca il Mac manualmente.")
+        case .tr:
+            return Self(lid: "Kapak kapandığında kilitle", idle: "Boşta kalınca kilitle", delay: "Kilit gecikmesi",
+                        failure: "Otomatik kilit kullanılamıyor. Mac’i elle kilitleyin.")
+        case .ru:
+            return Self(lid: "Блокировать при закрытии крышки", idle: "Блокировать при бездействии", delay: "Задержка блокировки",
+                        failure: "Автоблокировка недоступна. Заблокируйте Mac вручную.")
+        case .uk:
+            return Self(lid: "Блокувати після закриття кришки", idle: "Блокувати за бездіяльності", delay: "Затримка блокування",
+                        failure: "Автоблокування недоступне. Заблокуйте Mac вручну.")
+        case .sk:
+            return Self(lid: "Zamknúť pri zatvorení veka", idle: "Zamknúť pri nečinnosti", delay: "Čas do zamknutia",
+                        failure: "Automatické zamknutie nie je dostupné. Zamknite Mac ručne.")
+        case .cs:
+            return Self(lid: "Zamknout při zavření víka", idle: "Zamknout při nečinnosti", delay: "Čas do zamknutí",
+                        failure: "Automatické zamknutí není dostupné. Zamkněte Mac ručně.")
+        case .ja:
+            return Self(lid: "蓋を閉じたらロック", idle: "操作がないときにロック", delay: "ロックまでの時間",
+                        failure: "自動ロックを利用できません。手動で Mac をロックしてください。")
+        case .ko:
+            return Self(lid: "덮개를 닫으면 잠금", idle: "입력이 없으면 잠금", delay: "잠금 대기 시간",
+                        failure: "자동 잠금을 사용할 수 없습니다. Mac을 직접 잠그세요.")
+        case .zhHans:
+            return Self(lid: "合盖时锁定", idle: "闲置后锁定", delay: "锁定延迟",
+                        failure: "无法自动锁定。请手动锁定 Mac。")
+        case .zhTW:
+            return Self(lid: "闔上螢幕時鎖定", idle: "閒置後鎖定", delay: "鎖定延遲",
+                        failure: "無法自動鎖定。請手動鎖定 Mac。")
+        case .zhHK:
+            return Self(lid: "合上螢幕時鎖定", idle: "閒置後鎖定", delay: "鎖定延遲",
+                        failure: "無法自動鎖定。請手動鎖定 Mac。")
+        }
+    }
+}

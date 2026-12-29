@@ -187,6 +187,22 @@ struct WiFiLossGrace {
         if connected { lostAt = nil }
         else if wasConnected { lostAt = now }
         wasConnected = connected
-        return lostAt.map { max(0, $0 + Double(minutes * 60) - now) }
+        return lostAt.map { max(0, $0 + Double(KeepAwakeDelay.minutes(minutes) * 60) - now) }
+    }
+}
+
+enum KeepAwakeDelay {
+    static func minutes(_ value: Int) -> Int {
+        (1...240).contains(value) ? value : 5
+    }
+}
+
+/// HID idle time can predate an unlock via Apple Watch or Touch ID.
+struct KeepAwakeIdleDeadline {
+    let baseline: TimeInterval
+
+    func remaining(minutes: Int, now: TimeInterval, hidIdle: TimeInterval) -> TimeInterval {
+        let elapsed = min(max(0, now - baseline), max(0, hidIdle))
+        return max(0, Double(KeepAwakeDelay.minutes(minutes) * 60) - elapsed)
     }
 }
